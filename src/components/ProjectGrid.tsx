@@ -1,0 +1,18 @@
+import type { Project } from '../types/project';
+import { ProjectCard } from './ProjectCard';
+
+export function ProjectGrid({ projects }: { projects: Project[] }) {
+  if (projects.length === 0) {
+    return <p className="empty-note">В этой категории пока нет опубликованных проектов.</p>;
+  }
+
+  return (
+    <ul className="project-grid">
+      {projects.map((project) => (
+        <li key={project.id}>
+          <ProjectCard project={project} />
+        </li>
+      ))}
+    </ul>
+  );
+}

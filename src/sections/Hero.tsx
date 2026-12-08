@@ -1,0 +1,31 @@
+import { Link } from 'react-router-dom';
+import { HeroVisual } from '../components/HeroVisual';
+import { siteConfig } from '../data/siteConfig';
+import { useGoToSection } from '../hooks/useGoToSection';
+
+export function Hero() {
+  const goToSection = useGoToSection();
+
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow">{siteConfig.hero.eyebrow}</p>
+          <h1 id="hero-title">
+            {siteConfig.hero.titleLead} <span className="h1-accent">{siteConfig.hero.titleAccent}</span>
+          </h1>
+          <p className="lead">{siteConfig.hero.description}</p>
+          <div className="button-row">
+            <Link className="btn btn-primary" to="/projects">
+              {siteConfig.hero.primaryCta}
+            </Link>
+            <button className="btn btn-secondary" type="button" onClick={() => goToSection('contacts')}>
+              {siteConfig.hero.secondaryCta}
+            </button>
+          </div>
+        </div>
+        <HeroVisual />
+      </div>
+    </section>
+  );
+}
