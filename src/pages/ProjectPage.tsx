@@ -5,6 +5,7 @@ import { siteConfig } from '../data/siteConfig';
 import { useGoToSection } from '../hooks/useGoToSection';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { categoryLabels } from '../types/project';
+import { ProjectCover } from '../components/ProjectCover';
 import { asset } from '../utils/asset';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -40,14 +41,7 @@ export function ProjectPage() {
         {hasText(project.status) ? <p className="status">{project.status}</p> : null}
       </div>
       <div className="container">
-        <img
-          className="case-cover"
-          src={asset(project.cover.src)}
-          alt={project.cover.alt}
-          width={1200}
-          height={675}
-          decoding="async"
-        />
+        <ProjectCover src={project.cover.src} alt={project.cover.alt} variant="case" />
       </div>
       <div className={showAside ? 'container case-layout' : 'container'}>
         <div className="case-main">

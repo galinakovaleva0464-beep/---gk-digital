@@ -2,7 +2,7 @@ import { siteConfig } from '../data/siteConfig';
 
 export function Process() {
   return (
-    <section className="section section-band" id="process" aria-labelledby="process-title">
+    <section className="section section-route" id="process" aria-labelledby="process-title">
       <div className="container">
         <div className="section-heading">
           <p className="eyebrow">Процесс</p>

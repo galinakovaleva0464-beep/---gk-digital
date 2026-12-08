@@ -8,8 +8,8 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
 
   return (
     <ul className="project-grid">
-      {projects.map((project) => (
-        <li key={project.id}>
+      {projects.map((project, index) => (
+        <li key={project.id} className={index === 0 && projects.length > 2 ? 'project-lead' : undefined}>
           <ProjectCard project={project} />
         </li>
       ))}

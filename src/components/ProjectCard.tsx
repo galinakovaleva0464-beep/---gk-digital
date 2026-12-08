@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { Project } from '../types/project';
 import { categoryLabels } from '../types/project';
-import { asset } from '../utils/asset';
+import { ProjectCover } from './ProjectCover';
 
 export function ProjectCard({ project }: { project: Project }) {
   const categories = project.categories.map((category) => categoryLabels[category]).join(' · ');
@@ -9,15 +9,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project-card">
       <Link className="project-card-link" to={`/projects/${project.slug}`}>
-        <img
-          className="project-cover"
-          src={asset(project.cover.src)}
-          alt={project.cover.alt}
-          width={800}
-          height={500}
-          loading="lazy"
-          decoding="async"
-        />
+        <ProjectCover src={project.cover.src} alt={project.cover.alt} />
         <div className="project-card-body">
           <p className="project-category">{categories}</p>
           <h3>{project.title}</h3>
