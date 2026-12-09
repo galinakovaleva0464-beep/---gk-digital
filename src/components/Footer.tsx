@@ -1,9 +1,9 @@
-import { getPublicContacts, siteConfig } from '../data/siteConfig';
+import { siteConfig } from '../data/siteConfig';
+import { ContactLinks } from './ContactLinks';
 import { SiteNav } from './SiteNav';
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const contacts = getPublicContacts();
 
   return (
     <footer className="footer">
@@ -16,17 +16,7 @@ export function Footer() {
           <SiteNav className="nav-list" />
         </nav>
         <div>
-          {contacts.length > 0 ? (
-            <ul className="contact-links">
-              {contacts.map((contact) => (
-                <li key={contact.id}>
-                  <a href={contact.href} rel="noopener noreferrer">
-                    {contact.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <ContactLinks />
           <p className="copyright">
             <time dateTime={String(year)}>{year}</time>
           </p>

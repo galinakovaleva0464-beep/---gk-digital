@@ -1,6 +1,7 @@
 import { AppWindow, Bot, PanelsTopLeft, Workflow } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { services } from '../data/services';
+import { useReveal } from '../hooks/useReveal';
 
 const icons: Record<string, ReactNode> = {
   'ai-assistants': <Bot size={26} strokeWidth={1.5} aria-hidden="true" />,
@@ -10,13 +11,15 @@ const icons: Record<string, ReactNode> = {
 };
 
 export function Services() {
+  const reveal = useReveal<HTMLElement>();
+
   return (
-    <section className="section" id="services" aria-labelledby="services-title">
+    <section className={`section ${reveal.className}`} id="services" aria-labelledby="services-title" ref={reveal.ref}>
       <div className="container">
         <div className="section-heading">
           <p className="eyebrow">Услуги</p>
           <h2 id="services-title">Чем могу быть полезна</h2>
-          <p className="section-lead">Индивидуальные цифровые решения под задачи вашего бизнеса</p>
+          <p className="section-lead">Стоимость рассчитывается индивидуально в зависимости от задачи и функциональности проекта</p>
         </div>
         <ul className="service-list">
           {services.map((service, index) => (

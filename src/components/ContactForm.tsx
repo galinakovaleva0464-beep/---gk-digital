@@ -1,7 +1,8 @@
 import { Check, Copy } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { services } from '../data/services';
-import { siteConfig } from '../data/siteConfig';
+import { getPublicContacts, siteConfig } from '../data/siteConfig';
+import { MessengerIcon } from './MessengerIcon';
 
 type FormState = {
   name: string;
@@ -52,9 +53,6 @@ function validate(form: FormState): FormErrors {
   if (!form.name.trim()) errors.name = 'Укажите имя.';
   if (!form.channel) errors.channel = 'Выберите способ обратной связи.';
   if (!form.contact.trim()) errors.contact = 'Укажите контакт.';
-  if (form.channel === 'email' && form.contact.trim() && !form.contact.includes('@')) {
-    errors.contact = 'В адресе почты нужен символ @.';
-  }
   if (!form.projectType) errors.projectType = 'Выберите тип проекта.';
   if (!form.task.trim()) errors.task = 'Опишите задачу.';
   return errors;
@@ -94,10 +92,12 @@ export function ContactForm() {
     }
   }
 
+  const messenger = getPublicContacts().find((contact) => contact.id === form.channel);
+
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
       <p className="form-note">
-        Демонстрационный режим: заявка никуда не отправляется. Можно сформировать текст и скопировать его.
+        Заполните поля и сформируйте текст. Затем скопируйте его и отправьте в выбранный мессенджер. Сайт сообщение не отправляет.
       </p>
       <label className="field">
         <span>Имя</span>
@@ -141,7 +141,7 @@ export function ContactForm() {
         <span>Контакт</span>
         <input
           name="contact"
-          autoComplete={form.channel === 'email' ? 'email' : 'off'}
+          autoComplete="off"
           value={form.contact}
           aria-invalid={Boolean(errors.contact)}
           aria-describedby={errors.contact ? 'error-contact' : undefined}
@@ -199,13 +199,21 @@ export function ContactForm() {
             <span>Текст обращения</span>
             <textarea className="composed" readOnly value={composed} />
           </label>
-          <button className="btn btn-secondary" type="button" onClick={copyText}>
-            {copyState === 'copied' ? <Check size={18} /> : <Copy size={18} />}
-            Скопировать текст
-          </button>
+          <div className="composed-actions">
+            <button className="btn btn-secondary" type="button" onClick={copyText}>
+              {copyState === 'copied' ? <Check size={18} /> : <Copy size={18} />}
+              Скопировать текст
+            </button>
+            {messenger ? (
+              <a className="btn btn-primary messenger-btn" href={messenger.href} target="_blank" rel="noopener noreferrer">
+                <MessengerIcon name={messenger.id} />
+                Открыть {messenger.label}
+              </a>
+            ) : null}
+          </div>
           {copyState === 'copied' ? (
             <p className="copy-status" role="status">
-              Текст скопирован в буфер обмена. Заявка не отправлена.
+              Текст скопирован. Вставьте его в чат и отправьте сами — сайт сообщение не отправляет.
             </p>
           ) : null}
           {copyState === 'manual' ? (

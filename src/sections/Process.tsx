@@ -1,8 +1,11 @@
 import { siteConfig } from '../data/siteConfig';
+import { useReveal } from '../hooks/useReveal';
 
 export function Process() {
+  const reveal = useReveal<HTMLElement>();
+
   return (
-    <section className="section section-route" id="process" aria-labelledby="process-title">
+    <section className={`section section-route ${reveal.className}`} id="process" aria-labelledby="process-title" ref={reveal.ref}>
       <div className="container">
         <div className="section-heading">
           <p className="eyebrow">Процесс</p>

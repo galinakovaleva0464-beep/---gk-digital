@@ -6,7 +6,7 @@ import { useGoToSection } from '../hooks/useGoToSection';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { categoryLabels } from '../types/project';
 import { ProjectCover } from '../components/ProjectCover';
-import { asset } from '../utils/asset';
+import { ProjectGallery } from '../components/ProjectGallery';
 import { NotFoundPage } from './NotFoundPage';
 
 function hasText(value: string) {
@@ -37,11 +37,13 @@ export function ProjectPage() {
         </Link>
         <p className="eyebrow">{categories}</p>
         <h1>{project.title}</h1>
-        {hasText(project.description) ? <p className="lead">{project.description}</p> : null}
+        {hasText(project.shortDescription) ? <p className="lead">{project.shortDescription}</p> : null}
+        {hasText(project.description) ? <p>{project.description}</p> : null}
         {hasText(project.status) ? <p className="status">{project.status}</p> : null}
       </div>
       <div className="container">
         <ProjectCover src={project.cover.src} alt={project.cover.alt} variant="case" />
+        <p className="cover-note">Презентационная иллюстрация. Скриншоты интерфейса собраны в галерее.</p>
       </div>
       <div className={showAside ? 'container case-layout' : 'container'}>
         <div className="case-main">
@@ -59,12 +61,20 @@ export function ProjectPage() {
           ) : null}
           {project.features.length > 0 ? (
             <section aria-labelledby="case-features">
-              <h2 id="case-features">Основные возможности</h2>
+              <h2 id="case-features">Функциональность</h2>
               <ul className="plain-list">
                 {project.features.map((feature) => (
-                  <li key={feature} className="tag">
-                    {feature}
-                  </li>
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          {project.limitations.length > 0 ? (
+            <section aria-labelledby="case-limits">
+              <h2 id="case-limits">Ограничения</h2>
+              <ul className="plain-list">
+                {project.limitations.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </section>
@@ -72,11 +82,7 @@ export function ProjectPage() {
           {project.gallery.length > 0 ? (
             <section aria-labelledby="case-gallery">
               <h2 id="case-gallery">Галерея</h2>
-              <div className="gallery">
-                {project.gallery.map((image) => (
-                  <img key={image.src} src={asset(image.src)} alt={image.alt} loading="lazy" decoding="async" />
-                ))}
-              </div>
+              <ProjectGallery images={project.gallery} />
             </section>
           ) : null}
           {project.futurePlans.length > 0 ? (

@@ -1,16 +1,22 @@
 import { siteConfig } from '../data/siteConfig';
+import { useReveal } from '../hooks/useReveal';
 import { asset } from '../utils/asset';
 
 export function About() {
   const photo = siteConfig.about.photo.trim();
+  const reveal = useReveal<HTMLElement>();
 
   return (
-    <section className="section" id="about" aria-labelledby="about-title">
+    <section className={`section ${reveal.className}`} id="about" aria-labelledby="about-title" ref={reveal.ref}>
       <div className="container about-grid">
         <div className="about-copy">
           <p className="eyebrow">Обо мне</p>
           <h2 id="about-title">{siteConfig.name}</h2>
-          <p className="lead">{siteConfig.about.text}</p>
+          {siteConfig.about.paragraphs.map((paragraph) => (
+            <p key={paragraph} className="lead">
+              {paragraph}
+            </p>
+          ))}
         </div>
         <div className="portrait-wrap">
           <div className="portrait-back" aria-hidden="true" />

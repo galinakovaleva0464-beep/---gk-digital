@@ -5,6 +5,7 @@ export type ProjectFilter = ProjectCategory | 'all';
 export type ProjectImage = {
   src: string;
   alt: string;
+  caption?: string;
 };
 
 export type Project = {
@@ -17,6 +18,7 @@ export type Project = {
   challenge: string;
   solution: string;
   features: string[];
+  limitations: string[];
   technologies: string[];
   cover: ProjectImage;
   gallery: ProjectImage[];

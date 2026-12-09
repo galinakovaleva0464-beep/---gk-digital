@@ -1,25 +1,19 @@
 import { ContactForm } from '../components/ContactForm';
-import { getPublicContacts, siteConfig } from '../data/siteConfig';
+import { ContactLinks } from '../components/ContactLinks';
+import { siteConfig } from '../data/siteConfig';
+import { useReveal } from '../hooks/useReveal';
 
 export function Contacts() {
-  const contacts = getPublicContacts();
+  const reveal = useReveal<HTMLElement>();
 
   return (
-    <section className="section" id="contacts" aria-labelledby="contacts-title">
+    <section className={`section ${reveal.className}`} id="contacts" aria-labelledby="contacts-title" ref={reveal.ref}>
       <div className="container contacts-grid">
         <div>
           <p className="eyebrow">Контакты</p>
           <h2 id="contacts-title">{siteConfig.contactsTitle}</h2>
           <p className="section-lead">{siteConfig.contactsLead}</p>
-          {contacts.length > 0 ? (
-            <ul className="contact-links">
-              {contacts.map((contact) => (
-                <li key={contact.id}>
-                  <a href={contact.href}>{contact.label}</a>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <ContactLinks />
         </div>
         <ContactForm />
       </div>

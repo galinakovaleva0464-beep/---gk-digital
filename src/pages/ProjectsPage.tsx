@@ -20,7 +20,7 @@ export function ProjectsPage() {
           <p className="section-lead">Опубликованные кейсы. Новый проект появляется здесь после добавления в файл данных.</p>
         </div>
         <ProjectFilters value={filter} onChange={setFilter} />
-        <ProjectGrid projects={projects} />
+        <ProjectGrid projects={projects} filterKey={filter} />
       </div>
     </section>
   );
