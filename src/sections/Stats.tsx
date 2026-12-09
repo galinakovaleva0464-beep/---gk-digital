@@ -15,6 +15,11 @@ export function Stats() {
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 48) {
+      setActive(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
